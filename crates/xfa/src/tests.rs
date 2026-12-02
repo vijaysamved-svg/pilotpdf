@@ -2650,7 +2650,7 @@ fn a_bmp_whose_pixel_offset_points_into_its_headers_is_read_from_after_them() {
     cut.truncate(60);
     assert_eq!(bmp_with_pixel_offset(&cut).as_ref(), &cut[..]);
     // A truncated header, and bytes that are not a BMP: left alone.
-    assert_eq!(bmp_with_pixel_offset(b"BM").as_ref(), b"BM");
+    assert_eq!(bmp_with_pixel_offset(b"BM  ").as_ref(), b"BM  ");
     assert_eq!(bmp_with_pixel_offset(TINY_GIF).as_ref(), TINY_GIF);
     // BI_BITFIELDS in a 40-byte header: three masks follow the header.
     let mut fields = tiny_bmp(false);

@@ -4920,7 +4920,7 @@ fn a_prc_model_declares_the_adobe_extension_before_pdf_2() {
     add(&mut doc, b"PRC rest");
     assert_eq!(adbe(&reopen(&doc)), Some((false, Some((Some(b"1.7".to_vec()), Some(1))))));
     let mut doc = fixture();
-    add(&mut doc, b"U3Drest");
+    add(&mut doc, b"U3D rest");
     assert_eq!(adbe(&reopen(&doc)), None, "U3D is in ISO 32000-1");
     let mut doc = fixture();
     doc.set_version("2.0");
