@@ -1,0 +1,38 @@
+[package]
+name = "pilotpdf-cli"
+description = "PilotPDF command-line tool: inspect, render and robustness-check PDFs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pilotpdf-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+pilotpdf-render = { workspace = true }
+serde_json = { workspace = true }
+pilotpdf-engine = { workspace = true }
+pilotpdf-audit = { workspace = true }
+pilotpdf-cos = { workspace = true }
+pilotpdf-preflight = { workspace = true }
+pilotpdf-automation = { workspace = true }
+pilotpdf-platform = { workspace = true }
+base64 = "0.23"
+craft = { workspace = true, features = ["automation", "atomic"] }
+
+[dev-dependencies]
+# Decodes `render` output in tests/it/owner_password.rs.
+craft-image-codecs = { workspace = true }
+
+[build-dependencies]
+# VERSIONINFO for pilotpdf-cli.exe; build.rs only uses it when targeting Windows.
+winresource = "0.1"
+
+[features]
+default = ["mcp"]
+# The opt-in MCP server (`pilotpdf-cli mcp`). Build with --no-default-features to leave it out.
+mcp = ["pilotpdf-automation/mcp"]

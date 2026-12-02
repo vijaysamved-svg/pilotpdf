@@ -1,0 +1,329 @@
+{
+  "id": "pilotpdf",
+  "name": "PilotPDF",
+  "upgradeCode": "EA00C367-7270-4C50-9D8B-A7A5C88AD27F",
+  "sources": [
+    "pilotpdf.wxs",
+    "installer-ui.wxs"
+  ],
+  "icon": "assets/app-icon/pilotpdf.ico",
+  "localization": [],
+  "extensions": [],
+  "payloads": [
+    "LICENSE-APACHE",
+    "LICENSE-MIT",
+    "LICENSE-document.txt",
+    "NOTICE",
+    "pilotpdf-cli.exe",
+    "pilotpdf.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotpdf.exe",
+      "",
+      "[#PilotpdfExe]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotPDF.Document",
+      "",
+      "PDF Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotPDF.Document\\DefaultIcon",
+      "",
+      "\"[#PilotpdfExe]\",-2"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotPDF.Document\\shell\\open\\command",
+      "",
+      "\"[#PilotpdfExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotPDF.Document",
+      "TypeOverlay",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.pdf\\OpenWithProgids",
+      "PilotPDF.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotpdf.exe",
+      "FriendlyAppName",
+      "PilotPDF"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotpdf.exe\\DefaultIcon",
+      "",
+      "\"[#PilotpdfExe]\",-2"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotpdf.exe\\SupportedTypes",
+      ".pdf",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotpdf.exe\\shell\\open\\command",
+      "",
+      "\"[#PilotpdfExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Capabilities",
+      "ApplicationName",
+      "PilotPDF"
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Capabilities",
+      "ApplicationDescription",
+      "Open-source PDF workbench"
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Capabilities",
+      "ApplicationIcon",
+      "[#PilotpdfExe],0"
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Capabilities\\FileAssociations",
+      ".pdf",
+      "PilotPDF.Document"
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "PilotPDF",
+      "Software\\PilotPDF\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Shortcuts",
+      "StartMenu",
+      "#1"
+    ],
+    [
+      "-1",
+      "Software\\PilotPDF\\Shortcuts",
+      "Desktop",
+      "#1"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\PilotPDF.Edit",
+      "",
+      "Edit with PilotPDF"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\PilotPDF.Edit",
+      "Icon",
+      "\"[#PilotpdfExe]\",0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\PilotPDF.Edit",
+      "MultiSelectModel",
+      "Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.pdf\\shell\\PilotPDF.Edit\\command",
+      "",
+      "\"[#PilotpdfExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.png\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpg\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpeg\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tif\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.tiff\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.gif\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.bmp\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jp2\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.j2k\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\PilotPDF.CreatePdf",
+      "",
+      "Create PDF with PilotPDF\u2026"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\PilotPDF.CreatePdf",
+      "MultiSelectModel",
+      "Single"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\SystemFileAssociations\\.jpx\\shell\\PilotPDF.CreatePdf\\command",
+      "",
+      "\"[#PilotpdfExe]\" --create-images \"%1\""
+    ]
+  ],
+  "mode": "dualScope"
+}

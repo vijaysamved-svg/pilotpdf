@@ -1,0 +1,86 @@
+[
+  {
+    "crate": "pilotpdf-cli",
+    "name": "hyper",
+    "reachable": true,
+    "path": "pilotpdf-cli -> craft -> craft-print -> winprint -> reqwest -> hyper"
+  },
+  {
+    "crate": "pilotpdf-cli",
+    "name": "reqwest",
+    "reachable": true,
+    "path": "pilotpdf-cli -> craft -> craft-print -> winprint -> reqwest"
+  },
+  {
+    "crate": "pilotpdf-cli",
+    "name": "socket2",
+    "reachable": true,
+    "path": "pilotpdf-cli -> craft -> craft-platform -> wasm-bindgen-futures -> tokio -> socket2"
+  },
+  {
+    "crate": "pilotpdf-cli",
+    "name": "tokio",
+    "reachable": true,
+    "path": "pilotpdf-cli -> craft -> craft-platform -> wasm-bindgen-futures -> tokio"
+  },
+  {
+    "crate": "pilotpdf-cli",
+    "name": "ureq",
+    "reachable": true,
+    "path": "pilotpdf-cli -> craft -> craft-update -> ureq"
+  },
+  {
+    "crate": "pilotpdf-automation",
+    "name": "hyper",
+    "reachable": true,
+    "path": "pilotpdf-automation -> craft -> craft-print -> winprint -> reqwest -> hyper"
+  },
+  {
+    "crate": "pilotpdf-automation",
+    "name": "reqwest",
+    "reachable": true,
+    "path": "pilotpdf-automation -> craft -> craft-print -> winprint -> reqwest"
+  },
+  {
+    "crate": "pilotpdf-automation",
+    "name": "socket2",
+    "reachable": true,
+    "path": "pilotpdf-automation -> craft -> craft-platform -> wasm-bindgen-futures -> tokio -> socket2"
+  },
+  {
+    "crate": "pilotpdf-automation",
+    "name": "tokio",
+    "reachable": true,
+    "path": "pilotpdf-automation -> craft -> craft-platform -> wasm-bindgen-futures -> tokio"
+  },
+  {
+    "crate": "pilotpdf-automation",
+    "name": "ureq",
+    "reachable": true,
+    "path": "pilotpdf-automation -> craft -> craft-update -> ureq"
+  },
+  {
+    "crate": "pilotpdf-engine",
+    "name": "hyper",
+    "reachable": true,
+    "path": "pilotpdf-engine -> pilotpdf-print -> winprint -> reqwest -> hyper"
+  },
+  {
+    "crate": "pilotpdf-engine",
+    "name": "reqwest",
+    "reachable": true,
+    "path": "pilotpdf-engine -> pilotpdf-print -> winprint -> reqwest"
+  },
+  {
+    "crate": "pilotpdf-engine",
+    "name": "socket2",
+    "reachable": true,
+    "path": "pilotpdf-engine -> pilotpdf-print -> winprint -> reqwest -> hyper-util -> socket2"
+  },
+  {
+    "crate": "pilotpdf-engine",
+    "name": "tokio",
+    "reachable": true,
+    "path": "pilotpdf-engine -> pilotpdf-print -> winprint -> reqwest -> tokio"
+  }
+]
