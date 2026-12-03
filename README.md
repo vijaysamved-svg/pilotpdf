@@ -3,6 +3,10 @@
 <h1 align="center">PilotPDF</h1>
 <p align="center"><b>PDF editor: edit, annotate, forms, OCR, redaction, prepress and export.</b><br>Part of <b>DeskPilot Studio</b>, the one dashboard for every creative and office tool.</p>
 
+<p align="center"><img src="docs/deskpilot/screenshot.png" alt="PilotPDF running in DeskPilot Studio" width="900"></p>
+
+*PilotPDF built from this repository and running on Windows (our own screenshot).*
+
 ## What it is
 
 PilotPDF is one of the engines of **DeskPilot Studio**. In the Studio it backs the **PDF** editor: the Studio's
