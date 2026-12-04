@@ -2721,7 +2721,7 @@ fn copies_keep_their_intent_cloud_and_pilotpdf_keys() {
     assert!(square.get(b"PCElsewhere").is_none(), "a reference into the source stays behind: {square:?}");
     // File ▸ Export comments writes the standard attributes only.
     let exported = export_xfdf(&src, true, false, "src.pdf");
-    assert!(exported.contains("intent=\"FreeTextTypeWriter\"") && !exported.contains("pilotpdf:keys"), "{exported}");
+    assert!(exported.contains("intent=\"FreeTextTypeWriter\"") && !exported.contains("pdfcraft:keys"), "{exported}");
     // A hand-made attribute: only PilotPDF keys with values of their own are taken.
     let crafted = format!(
         "<xfdf xmlns=\"http://ns.adobe.com/xfdf/\" xmlns:pilotpdf=\"{PILOTPDF_NS}\"><annots>\
