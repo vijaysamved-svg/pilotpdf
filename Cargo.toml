@@ -210,3 +210,8 @@ vello_common = { path = "vendor/vello_common" }
 vello_cpu = { path = "vendor/vello_cpu" }
 
 # END port-kit framework patch
+
+# Upstream parts this app uses (storytold/filmcraft, vectorcraft, egui) ask for storytold/craft-libs themselves:
+# they get our fork too, at the branded copy of the same version, so there is one copy of each library.
+[patch."https://github.com/storytold/craft-libs"]
+linesweeper = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "453d632f46ad3ce009315ae8a5e01654b9f4fb02" }
