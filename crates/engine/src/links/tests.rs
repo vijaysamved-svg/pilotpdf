@@ -113,7 +113,7 @@ fn remote_document_paths_to_other_computers_and_devices_are_refused() {
 #[test]
 fn deskpilot_build_shows_no_community_or_web_links() {
     assert!(super::LINKS.is_empty());
-    assert!(super::for_command("help.discord").is_none());
+    assert!(super::for_command("help.website").is_none());
 }
 
 #[test]

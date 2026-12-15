@@ -1,5 +1,5 @@
-//! Where PilotPDF and the DeskPilot community live on the web. One table, so the Help menu, the
-//! About dialog, the home screen, the CLI and the README agree.
+//! PilotPDF's project links. One table, so the Help menu, the About dialog, the home screen and the
+//! CLI agree.
 
 use icu_properties::props::Script;
 use std::path::{Path, PathBuf};
@@ -7,7 +7,6 @@ use std::path::{Path, PathBuf};
 /// The app's name in DeskPilot URLs (`github.com/storytold/apps/{APP}`, `github.com/storytold/{APP}`).
 pub const APP: &str = "pilotpdf";
 
-pub const DISCORD: &str = "https://github.com/storytold";
 pub const WEBSITE: &str = "https://github.com/storytold";
 pub const APP_PAGE: &str = "https://github.com/storytold/pdfcraft";
 pub const GITHUB: &str = "https://github.com/storytold/pdfcraft";
@@ -22,7 +21,7 @@ pub struct Link {
     pub icon: &'static str,
 }
 
-/// In the order they are shown. Discord comes first: it is where people get help fastest.
+/// In the order they are shown.
 /// DeskPilot Studio: PilotPDF works offline, so it shows no community or web links anywhere
 /// (Help menu, About, Home, CLI). Links inside documents are not affected.
 pub const LINKS: &[Link] = &[];

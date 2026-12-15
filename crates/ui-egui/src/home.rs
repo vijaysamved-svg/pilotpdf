@@ -141,7 +141,6 @@ pub fn show(app: &mut PilotPDFApp, ui: &mut egui::Ui) {
 
     let pinned_tools: Vec<&'static ToolGroup> = app.pinned_tools.iter().filter_map(|id| catalog::group(id)).collect();
     let recommended: Vec<&'static ToolGroup> = RECOMMENDED.iter().filter(|id| !app.is_tool_pinned(id)).filter_map(|id| catalog::group(id)).collect();
-    let community_card = false && !app.community_card_closed; // DeskPilot Studio: no community card
     let asked = RefCell::new(Vec::new());
 
     // PLAN: assumed fields `recent_view: RecentView` and `recent_sort: RecentSort` on PilotPDFApp (pdf-hub-w1).
@@ -160,30 +159,6 @@ pub fn show(app: &mut PilotPDFApp, ui: &mut egui::Ui) {
         .section(StartPlace::BeforeRecent, |ui, _| {
             let _ = Text::new(tl!("Welcome to PilotPDF").to_string()).role(TypeRole::Display).show(ui);
             let _ = Text::new(tl!("An open-source PDF workbench — local, private, and scriptable.").to_string()).show(ui);
-            if community_card {
-                Stack::new().label(tl!("Join the DeskPilot community")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(
-                    ui,
-                    |ui, _| {
-                        Row::new().show(ui, |ui, _| {
-                            brand::mark(ui, PictureSize::Thumb(ThumbSize::Medium));
-                            let _ = Text::new(tl!("Join the DeskPilot community").to_string()).role(TypeRole::Heading).show(ui);
-                            if clicked(&IconButton::new(IconId::new("close")).id_salt("community-close").label(tl!("Close")).show(ui)) {
-                                asked.borrow_mut().push(Asked::CloseCommunityCard);
-                            }
-                        });
-                        let _ = Text::new(tl!("Get help, share feedback and follow development on Discord.").to_string()).show(ui);
-                        Row::new().wrap(true).show(ui, |ui, _| {
-                            for (i, link) in pilotpdf_engine::links::LINKS.iter().enumerate() {
-                                let label = if i == 0 { tl!("Join our Discord") } else { tl!(link.label) };
-                                let variant = if i == 0 { craft::theme::Variant::PRIMARY } else { craft::theme::Variant::SECONDARY };
-                                if clicked(&Button::new(label.to_string()).variant(variant).icon(IconId::new(link.icon)).show(ui)) {
-                                    asked.borrow_mut().push(Asked::Link(link.command));
-                                }
-                            }
-                        });
-                    },
-                );
-            }
             Stack::new().label(tl!("Recommended tools")).fill_width().surface(SurfaceKind::Raised).pad(Pad::Regular).show(ui, |ui, _| {
                 let _ = Text::new(tl!("Recommended tools").to_string()).role(TypeRole::Heading).show(ui);
                 recommended_grid(ui, &recommended, &asked);

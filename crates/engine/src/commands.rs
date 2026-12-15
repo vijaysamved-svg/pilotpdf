@@ -450,7 +450,6 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("prepress.hairlines", "Fix hairlines…", None, None, Modification, "minus"),
     c("page.properties", "Page properties…", PAGES, None, Modification, "info"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.discord", "Join the DeskPilot Discord", None, None, Nothing, "messages-square"),
     c("help.app_page", "PilotPDF web page", None, None, Nothing, "globe"),
     c("help.github", "PilotPDF on GitHub", None, None, Nothing, "code-xml"),
     c("help.website", "DeskPilot website", None, None, Nothing, "open"),

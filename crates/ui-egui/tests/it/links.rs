@@ -20,11 +20,9 @@ fn harness(setup: impl FnOnce(&mut PilotPDFApp) + 'static) -> Harness<'static, P
 }
 
 #[test]
-fn deskpilot_home_has_no_community_card_or_discord() {
+fn deskpilot_home_has_no_community_card() {
     let mut h = harness(|_| {});
     assert!(h.query_by_label("Join the DeskPilot community").is_none());
-    assert!(h.query_by_label("Join our Discord").is_none());
-    assert!(h.query_by_label("Discord").is_none());
     assert!(pilotpdf_engine::links::LINKS.is_empty());
 }
 

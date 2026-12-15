@@ -452,7 +452,7 @@ impl PilotPDFApp {
                     self.notify_tr("Security will be removed when you save");
                 }
             }
-            "help.discord" | "help.app_page" | "help.github" | "help.website" => {
+            "help.app_page" | "help.github" | "help.website" => {
                 // DeskPilot Studio: PilotPDF works offline; these upstream links open nothing.
                 let _ = ctx; // DeskPilot Studio: nothing to open (no notice, so no new interface text)
             }

@@ -22,8 +22,8 @@ fn info() -> AboutInfo {
     .mark(AboutImage::svg("DeskPilot", MARK))
     .part_of(AboutImage::svg("DeskPilot", LOGO).dark(LOGO_WHITE))
     .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)");
-    info.links(pilotpdf_engine::links::LINKS.iter().enumerate().map(|(i, l)| {
-        let label = if i == 0 { tl!("Join our Discord") } else { tl!(l.label) };
+    info.links(pilotpdf_engine::links::LINKS.iter().map(|l| {
+        let label = tl!(l.label);
         AboutLink::new(label.to_string(), l.url).icon(IconId::new(l.icon))
     }))
 }
