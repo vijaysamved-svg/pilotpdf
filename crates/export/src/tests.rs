@@ -1627,7 +1627,7 @@ fn rtf_keeps_tables_that_touch_apart() {
 }
 
 /// A hard line ending in the text (LF, CR or CRLF) is a line break inside its paragraph or table
-/// cell, which RTF readers keep (storytold/pilotpdf#4723, by KyleKassen): they ignore a bare line
+/// cell, which RTF readers keep (storytold/pdfcraft#4723, by KyleKassen): they ignore a bare line
 /// ending as whitespace.
 #[test]
 fn rtf_keeps_hard_line_breaks_in_paragraphs_and_cells() {
@@ -1704,7 +1704,7 @@ fn word_rotated_text_is_a_turned_line() {
 }
 
 /// A line break or a tab inside a block's text stays one in its Word paragraph, in a table cell
-/// too (storytold/pilotpdf#5112 by KyleKassen made Word export write them).
+/// too (storytold/pdfcraft#5112 by KyleKassen made Word export write them).
 #[test]
 fn word_keeps_line_breaks_and_tabs_inside_paragraphs_and_cells() {
     let mut p = page();

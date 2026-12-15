@@ -16,7 +16,7 @@ section: graphics
 priority: optional
 maintainer: ${PILOTPDF_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/pdfcraft
+homepage: https://github.com/vijaysamved-svg/pilotpdf
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native PDF workbench: read, comment, fill and sign forms,
