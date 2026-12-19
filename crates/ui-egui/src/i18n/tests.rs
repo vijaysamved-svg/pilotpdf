@@ -1,6 +1,6 @@
 use super::*;
 
-const JA: fn() -> Lang = || Lang::from_code("ja").expect("ja registered");
+const KO: fn() -> Lang = || Lang::from_code("ko").expect("ko registered");
 
 /// Skips a test that needs the embedded catalogs when none were embedded (`CRAFT_I18N_DIR`
 /// unset): the interface is then English only.
@@ -95,16 +95,15 @@ fn tags_map_to_languages() {
     assert_eq!(lang_from_tag(""), None);
     assert_eq!(lang_from_tag("_"), None);
     needs_catalogs!();
-    assert_eq!(lang_from_tag("ja_JP.UTF-8"), Some(JA()));
-    assert_eq!(lang_from_tag("ja-JP"), Some(JA()));
+    assert_eq!(lang_from_tag("ko_KR.UTF-8"), Some(KO()));
+    assert_eq!(lang_from_tag("ko-KR"), Some(KO()));
     assert_eq!(lang_from_tag("fr_FR"), Lang::from_code("fr"));
     assert_eq!(lang_from_tag("fr_CA.UTF-8"), Lang::from_code("fr"));
     assert_eq!(lang_from_tag("fr-BE"), Lang::from_code("fr"));
-    assert_eq!(lang_from_tag("zh-TW"), Lang::from_code("zh-hant"));
-    assert_eq!(lang_from_tag("zh_CN.UTF-8"), Lang::from_code("zh-hans"));
-    assert_eq!(lang_from_tag("zh"), Lang::from_code("zh-hans"));
-    assert_eq!(lang_from_tag("zh_HK.UTF-8"), Lang::from_code("zh-hant"));
-    assert_eq!(lang_from_tag("zh-Hant-MO"), Lang::from_code("zh-hant"));
+    // Japanese and Chinese are not interface languages.
+    for tag in ["zh-TW", "zh_CN.UTF-8", "zh", "zh_HK.UTF-8", "zh-Hant-MO", "ja-JP"] {
+        assert_eq!(lang_from_tag(tag), None, "{tag}");
+    }
     assert_eq!(lang_from_tag("lo_LA.UTF-8"), Lang::from_code("lo"));
     assert_eq!(lang_from_tag("lo-LA"), Lang::from_code("lo"));
     assert_eq!(lang_from_tag("lo"), Lang::from_code("lo"));
@@ -115,8 +114,8 @@ fn candidates_walk_from_specific_to_general() {
     assert_eq!(candidates("pt_BR.UTF-8"), ["pt-br", "pt"]);
     assert_eq!(candidates("pt_PT.UTF-8"), ["pt-pt", "pt-br", "pt"]);
     assert_eq!(candidates("pt"), ["pt-br", "pt"]);
-    assert_eq!(candidates("zh_TW"), ["zh-tw", "zh-hant", "zh"]);
-    assert_eq!(candidates("zh-CN"), ["zh-cn", "zh-hans", "zh"]);
+    assert_eq!(candidates("zh_TW"), ["zh-tw", "zh"]);
+    assert_eq!(candidates("zh-CN"), ["zh-cn", "zh"]);
     assert_eq!(candidates("zh-Hant-HK"), ["zh-hant-hk", "zh-hant", "zh"]);
     assert_eq!(candidates("lo_LA.UTF-8"), ["lo-la", "lo"]);
     assert_eq!(candidates("nb_NO.UTF-8"), ["nb-no", "nb"]);
@@ -138,7 +137,7 @@ fn locale_variables_pick_the_language_with_pilotpdf_mappings() {
     assert_eq!(env_lang(env(&[("LC_MESSAGES", "nn_NO.UTF-8"), ("LANG", "en_US.UTF-8")])), nb);
     assert_eq!(env_lang(env(&[("LANG", "no_NO.UTF-8")])), nb);
     assert_eq!(env_lang(env(&[("LC_ALL", "pt_PT.UTF-8"), ("LANG", "ja_JP.UTF-8")])), Lang::from_code("pt-br"));
-    assert_eq!(env_lang(env(&[("LC_ALL", "xx_YY.UTF-8"), ("LC_MESSAGES", "zh_HK.UTF-8")])), Lang::from_code("zh-hant"));
+    assert_eq!(env_lang(env(&[("LC_ALL", "xx_YY.UTF-8"), ("LC_MESSAGES", "ko_KR.UTF-8")])), Lang::from_code("ko"));
     if cfg!(not(target_os = "windows")) {
         // Outside Windows a neutral locale means English and ends the search.
         assert_eq!(env_lang(env(&[("LC_ALL", "C"), ("LANG", "ja_JP.UTF-8")])), Some(Lang::EN));
@@ -151,9 +150,9 @@ fn locale_variables_pick_the_language_with_pilotpdf_mappings() {
 fn macos_language_list_is_parsed() {
     assert_eq!(first_supported("("), None);
     needs_catalogs!();
-    assert_eq!(first_supported("(\n    \"ja-JP\",\n    \"en-US\"\n)\n"), Some(JA()));
+    assert_eq!(first_supported("(\n    \"ko-KR\",\n    \"en-US\"\n)\n"), Some(KO()));
     assert_eq!(first_supported("(\n    \"fr-FR\",\n    \"en-US\"\n)\n"), Lang::from_code("fr"));
-    assert_eq!(first_supported("(\n    \"xx-YY\",\n    \"zh-HK\"\n)\n"), Lang::from_code("zh-hant"));
+    assert_eq!(first_supported("(\n    \"xx-YY\",\n    \"fr-CA\"\n)\n"), Lang::from_code("fr"));
     assert_eq!(first_supported("(\n    \"pt-PT\",\n    \"en-US\"\n)\n"), Lang::from_code("pt-br"));
     assert_eq!(first_supported("(\n    \"nn-NO\",\n    \"en-US\"\n)\n"), Lang::from_code("nb"));
 }
@@ -166,8 +165,8 @@ fn browser_language_list_is_followed_in_order() {
     assert_eq!(first_supported_tag(Vec::<String>::new()), None);
     needs_catalogs!();
     assert_eq!(first_supported_tag(["it-IT", "en-US"]), Lang::from_code("it"));
-    assert_eq!(first_supported_tag(["xx-YY", "ja", "fr-FR"]), Some(JA()));
-    assert_eq!(first_supported_tag(["zh-TW"]), Lang::from_code("zh-hant"));
+    assert_eq!(first_supported_tag(["xx-YY", "ko", "fr-FR"]), Some(KO()));
+    assert_eq!(first_supported_tag(["zh-TW", "ja"]), None);
     assert_eq!(first_supported_tag(["en-GB", "fr-FR"]), Some(Lang::EN));
     assert_eq!(first_supported_tag([" pt-PT "]), Lang::from_code("pt-br"));
     let long = std::iter::repeat_n("xx", 10_000).chain(["fr"]);
@@ -177,14 +176,11 @@ fn browser_language_list_is_followed_in_order() {
 /// The Windows display languages (`sys_locale`), the last step: one tag per line, with the same
 /// mappings.
 #[test]
-fn windows_display_language_resolves_chinese_scripts() {
+fn windows_display_language_skips_removed_languages() {
     assert_eq!(first_supported("\r\n"), None);
     needs_catalogs!();
-    for tag in ["zh-CN", "zh-SG", "zh-Hans", "zh-Hans-CN"] {
-        assert_eq!(first_supported(&format!("{tag}\r\n")), Lang::from_code("zh-hans"));
-    }
-    for tag in ["zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-HK"] {
-        assert_eq!(first_supported(&format!("{tag}\r\n")), Lang::from_code("zh-hant"));
+    for tag in ["zh-CN", "zh-Hans", "zh-TW", "zh-Hant-HK", "ja-JP"] {
+        assert_eq!(first_supported(&format!("{tag}\r\n")), None, "{tag}");
     }
     assert_eq!(first_supported("en-US\r\n"), Some(Lang::EN));
     assert_eq!(first_supported("fr-FR\r\n"), Lang::from_code("fr"));
@@ -205,7 +201,7 @@ fn neutral_locale_does_not_override_display_language() {
     assert_eq!(["C.UTF-8", "POSIX", "fr_FR.UTF-8"].into_iter().find_map(language_override), Some(fr));
     assert_eq!(language_override("fr_FR.UTF-8"), Some(fr));
     assert_eq!(language_override("en_US.UTF-8"), Some(Lang::EN));
-    assert_eq!(language_override("ja_JP.UTF-8"), Some(JA()));
+    assert_eq!(language_override("ko_KR.UTF-8"), Some(KO()));
 }
 
 #[cfg(target_os = "windows")]
@@ -230,9 +226,9 @@ fn preferences_resolve_with_fallback() {
     assert_eq!(normalize_pref("Auto"), Some(AUTO));
     assert_eq!(normalize_pref("xx"), None);
     needs_catalogs!();
-    assert_eq!(Lang::from_pref("ja"), JA());
-    assert_eq!(Lang::from_pref("JA"), JA());
-    assert_eq!(normalize_pref("JA"), Some("ja"));
+    assert_eq!(Lang::from_pref("ko"), KO());
+    assert_eq!(Lang::from_pref("KO"), KO());
+    assert_eq!(normalize_pref("KO"), Some("ko"));
 }
 
 /// PilotPDF offers exactly the languages in `LANGUAGES` when craft-i18n is embedded, and English
@@ -348,11 +344,11 @@ fn history_labels_keep_captured_names() {
     set_current(Lang::EN);
     assert_eq!(command_label("Undo Fill in Save {e}"), "Undo Fill in Save {e}");
     needs_catalogs!();
-    set_current(JA());
-    assert_eq!(action_label("Insert pages from Save {e}.pdf"), "Save {e}.pdf からページを挿入");
-    assert_eq!(command_label("Undo Insert pages from Save {e}.pdf"), "取り消し Save {e}.pdf からページを挿入");
+    set_current(KO());
+    assert_eq!(action_label("Insert pages from Save {e}.pdf"), "Save {e}.pdf에서 페이지 삽입");
+    assert!(command_label("Undo Insert pages from Save {e}.pdf").contains("Save {e}.pdf에서 페이지 삽입"));
     assert_eq!(action_label("Untranslated custom action"), "Untranslated custom action");
-    assert_eq!(menu_label("file.open", "Open…"), "開く…");
+    assert_eq!(menu_label("file.open", "Open…"), "열기…");
     set_current(Lang::EN);
 }
 
@@ -407,7 +403,7 @@ fn command_ids_and_undo_phrases_come_from_pilotpdf_s_own_rows() {
         set_current(lang);
         assert_eq!(menu_label("file.close", "Close file"), command_label("Close file"), "{code}");
     }
-    for code in ["ja", "zh-hans", "zh-hant", "ru"] {
+    for code in ["ko", "ru"] {
         let lang = Lang::from_code(code).expect("registered");
         if has(lang, "Redo {action}") {
             continue;
@@ -430,15 +426,15 @@ fn language_persists_and_invalid_input_keeps_current_language() {
     legacy.apply_settings(&crate::settings::import_json("{}").0);
     assert_eq!(legacy.language, AUTO);
     needs_catalogs!();
-    app.set_option(&ctx, "language", "JA").unwrap();
-    assert_eq!(app.language, "ja");
+    app.set_option(&ctx, "language", "KO").unwrap();
+    assert_eq!(app.language, "ko");
     assert!(app.set_option(&ctx, "language", "xx").is_err());
-    assert_eq!(app.language, "ja");
+    assert_eq!(app.language, "ko");
     let mut restored = crate::PilotPDFApp::for_unit_tests();
     restored.apply_settings(&app.settings_snapshot());
-    assert_eq!(restored.language, "ja");
+    assert_eq!(restored.language, "ko");
     restored.apply_settings(&crate::settings::import_json(r#"{"language":"xx"}"#).0);
-    assert_eq!(restored.language, "ja");
+    assert_eq!(restored.language, "ko");
     app.set_option(&ctx, "language", AUTO).unwrap();
     assert_eq!(app.language, AUTO);
 }

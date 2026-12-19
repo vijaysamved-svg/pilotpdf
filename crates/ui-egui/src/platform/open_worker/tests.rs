@@ -228,10 +228,10 @@ fn open_prepare_keeps_control_and_existing_tabs_live_until_atomic_commit() {
     rig.h.run_steps(1);
     assert!(rig.notice_says(&opening_label));
     if crate::i18n::needs_catalogs() {
-        let language = std::mem::replace(&mut rig.h.state_mut().language, "ja".into());
+        let language = std::mem::replace(&mut rig.h.state_mut().language, "ko".into());
         rig.h.run_steps(1);
-        let japanese_label = format!("{} を開いています…", file.name());
-        assert_eq!(rig.h.state().opening_notice.as_ref().map(|notice| notice.label.as_str()), Some(japanese_label.as_str()));
+        let korean_label = format!("{} 여는 중…", file.name());
+        assert_eq!(rig.h.state().opening_notice.as_ref().map(|notice| notice.label.as_str()), Some(korean_label.as_str()));
         rig.h.state_mut().language = language;
         rig.h.run_steps(1);
     }

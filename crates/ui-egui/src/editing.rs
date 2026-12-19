@@ -1593,13 +1593,6 @@ mod revert_draft_tests {
         let toast = posted(&mut app);
         assert!(toast.contains("“张” (U+5F20)") && toast.contains("other PDF viewers redraw the field"), "{toast}");
         assert_eq!(app.session.get(app.views[0].id).unwrap().form.iter().find(|f| f.name == "name").unwrap().value, ["张三"]);
-        // The shell sets the drawing language each frame; here, directly (per thread).
-        let previous = crate::i18n::current();
-        crate::i18n::set_current(crate::i18n::Lang::from_code("zh-hans").expect("registered"));
-        assert!(fill(&mut app, "李四"));
-        crate::i18n::set_current(previous);
-        let toast = posted(&mut app);
-        assert!(toast.contains("此字段的字体无法显示“李”（U+674E）"), "{toast}");
         assert!(fill(&mut app, "Ada"));
         let silent = posted(&mut app);
         assert!(silent.is_empty(), "{silent:?}");

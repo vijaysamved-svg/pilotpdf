@@ -90,6 +90,10 @@ fn locales(dir: &std::path::Path) -> Result<Vec<Locale>, String> {
     for entry in list.flatten() {
         let path = entry.path();
         let Some(code) = path.file_name().and_then(|n| n.to_str()).map(str::to_string) else { continue };
+        // Japanese and Chinese are not interface languages of this build: their catalogs stay out.
+        if matches!(code.split(['-', '_']).next().map(str::to_ascii_lowercase).as_deref(), Some("ja" | "zh")) {
+            continue;
+        }
         let app = path.join(APP_CATALOG);
         if !app.is_file() {
             continue;
